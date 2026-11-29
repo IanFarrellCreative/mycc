@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+use Lucario\Console\Application;
+
+if (!empty($_SERVER['REQUEST_METHOD'])) {
+	die('Crane does not lift in HTTP mode.');
+}
+
+if (!file_exists(dirname(__DIR__) . '/ifc-lucario/vendor/symfony/console')) {
+	die('Composer has not been run in the Lucario theme; cannot run Crane commands.');
+}
+
+require_once(dirname(__DIR__) . '/ifc-lucario/vendor/autoload.php');
+
+Application::run(__DIR__);

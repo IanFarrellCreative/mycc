@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../../ifc-lucario/assets/scss/variables";
+@import "variables";
+@import "../css/styles.css";
+
+/* Main column width */
+.block-editor-iframe__html .wp-block {
+  //max-width: 920px;
+  max-width: 100%;
+  margin-bottom: 0px;
+  margin-top: 0px;
+}
+.block-editor-iframe__body {
+	font-family: $base-font-family;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.block-editor-iframe__html {
+  h2 {
+    font-size: 40px;
+  }
+}
+
+// .block-editor-iframe__html .wp-block:hover {
+//   margin-bottom: 28px;
+// }
+ 
+/* Width of "wide" blocks */
+.wp-block[data-align="wide"] {
+  //max-width: 1280px;
+  max-width: 100%;
+}
+ 
+/* Width of "full-wide" blocks */
+.wp-block[data-align="full"] {
+  max-width: none;
+}
+
+.wp-block-group {
+  background: $white !important;
+  border: 1px solid #adb2ad !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  @each $name, $color in $wp-color-palette {
+    &.has-#{$name}-background-color {
+      background: map-get($color, 'background-color') !important;
+    }
+  }
+}
+
+.block-editor-panel-color-gradient-settings {
+  .block-editor-panel-color-gradient-settings__dropdown:not(:last-child) {
+    display: none !important;
+  }
+}
+
+.typography-block-support-panel {
+  display: none !important;
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button {  
+   opacity: 1;
+}
+
+.block-editor-iframe__html h1.wp-block.wp-block-post-title {
+  font-size: 50px;
+  font-family: -apple-system, "system-ui", "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  margin-bottom: 1rem;
+  // padding-left: 1rem;
+  // padding-right: 1rem;
+
+  // @media (min-width: 768px) {
+  //   padding-left: 2rem;
+  //   padding-right: 2rem;
+  // }
+
+  // @media (min-width: 1024px){
+  //   padding-left: 4rem;
+  //   padding-right: 4rem;
+  // }
+
+}
+
+p.wp-block-paragraph,
+.block-editor-iframe__html p.wp-block-paragraph.wp-block {
+  margin-bottom: 1rem;
+}

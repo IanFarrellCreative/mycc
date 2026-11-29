@@ -1,0 +1,61 @@
+{% set optional_cta = options.optional_cta %}
+{% set optional_cta_style = options.optional_cta_style %}
+
+{% set menu_column_title_1 = options.menu_column_title_1 %}
+{% set menu_column_title_2 = options.menu_column_title_2 %}
+{% set menu_column_title_3 = options.menu_column_title_3 %}
+{% set menu_column_title_4 = options.menu_column_title_4 %}
+
+
+<div class="container mx-auto py-10 lg:py-16">
+    <div class="footer__content">
+
+        <div class="grid grid-cols-12">
+            <div class="col-span-12 md:col-span-6 lg:col-span-3 mb-12 lg:mb-0">
+                <img src="/wp-content/themes/mycc-2026/images/mycc-logo-white.png" alt="Marlow Youth &amp; Community Center" class="logo w-full max-w-[306px]" itemprop="logo">
+                {# {% include('brand.twig') %} #}
+
+                {# {% if optional_cta.url %}
+                <a href="{{ optional_cta.url }}" class="btn btn-{{ optional_cta_style }}" {% if optional_cta.target %}target="{{ optional_cta.target }}"{% endif %}>{{ optional_cta.title }}</a>
+                {% endif %} #}
+            </div>
+            <div class="col-span-12 md:col-span-6 lg:col-span-4 lg:col-start-5 md:flex md:flex-col md:justify-center">
+                <h4 class="text-white mb-2">Useful links:{{ menu_column_title_1 }}</h4>
+                <nav>
+                    <ul class="grid grid-cols-2">
+                        <li><a href="" class="font-extrabold text-white">Our community</a></li>
+                        <li><a href="" class="font-extrabold text-white">Support us</a></li>
+                        <li><a href="" class="font-extrabold text-white">Young people</a></li>
+                        <li><a href="" class="font-extrabold text-white">About us</a></li>
+                        <li><a href="" class="font-extrabold text-white">Hire mycc</a></li>
+                        <li><a href="" class="font-extrabold text-white">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-span-12 lg:col-span-3 lg:col-start-10 mt-12 lg:mt-0 lg:flex lg:flex-col lg:justify-center">
+                <p class="text-white mb-6">Lorem ipsum dolor sit amet elit. Ut et massa mi. Aliquam in hendrerit.</p>
+                <p class="text-white">[SOCIALS HERE]</p>
+                {# <ul>
+                    <li><a href=""><span class="">Facebook</span></a></li>
+                    <li><a href=""><span class="">Linkedin</span></a></li>
+                    <li><a href=""><span class="">Instagram</span></a></li>
+                </ul> #}
+            </div>
+        </div>
+        <div class="border-t border-solid border-light pt-12 mt-12">
+            <div class="grid grid-cols-12 lg:pt-6">
+                <div class="col-span-12 lg:col-span-3 order-3 lg:order-1 flex justify-center lg:justify-start">
+                    <x-copyright site=site />
+                </div>
+                <div class="col-span-12 lg:col-span-6 order-1 lg:order-2 flex justify-center mb-2">
+                    <x-footer-nav menu=menu_legal_navigation />
+                </div>
+                <div class="col-span-12 lg:col-span-3 order-2 lg:order-3 flex justify-center mb-2 lg:justify-end">
+                    <p class="text-white">Website by <a href="">XXXXXXXXXXXXXXXXXXX</a></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+

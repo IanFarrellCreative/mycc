@@ -1,0 +1,31 @@
+// Sass for the Gallery Carousel block.
+.gallery-carousel-container {
+	.slick-list {
+		overflow: visible;
+	}
+    .slick-slide {
+        margin-right: 24px;
+    }
+
+    .slick-list {
+        margin-right: -24px;
+    }
+
+	.carousel-arrows {
+		.slick-arrow {
+			background: url('data:image/svg+xml,<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="43" height="43" rx="21.5" stroke="%23374DF3"/><mask id="mask0_97_273" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="12" y="12" width="20" height="20"><rect x="12" y="12" width="20" height="20" fill="%23D9D9D9"/></mask><g mask="url(%23mask0_97_273)"><path d="M25.8429 22.6231H16.375C16.1976 22.6231 16.0492 22.5632 15.9296 22.4435C15.8099 22.3239 15.75 22.1754 15.75 21.9981C15.75 21.8207 15.8099 21.6722 15.9296 21.5527C16.0492 21.4329 16.1976 21.3731 16.375 21.3731H25.8429L23.0994 18.6295C22.9755 18.5055 22.9143 18.3604 22.9158 18.1943C22.9175 18.0282 22.9787 17.8805 23.0994 17.7512C23.2287 17.622 23.3772 17.5553 23.5448 17.551C23.7126 17.5467 23.8611 17.6092 23.9904 17.7385L27.7227 21.4708C27.8008 21.5488 27.8558 21.6311 27.8877 21.7177C27.9198 21.8042 27.9358 21.8977 27.9358 21.9981C27.9358 22.0985 27.9198 22.192 27.8877 22.2785C27.8558 22.365 27.8008 22.4473 27.7227 22.5254L23.9904 26.2577C23.8664 26.3815 23.7192 26.4427 23.549 26.4412C23.3785 26.4395 23.2287 26.3741 23.0994 26.2449C22.9787 26.1156 22.9162 25.9693 22.9119 25.8058C22.9076 25.6423 22.9701 25.4959 23.0994 25.3666L25.8429 22.6231Z" fill="%23374DF3"/></g></svg>');
+			height: 44px;
+			position: static;
+			transform: none;
+			width: 44px;
+		}
+
+		.slick-prev {
+			transform: scaleX(-1);
+		}
+
+		.slick-disabled {
+			opacity: .25;
+		}
+	}
+}

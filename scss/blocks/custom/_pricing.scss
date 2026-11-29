@@ -1,0 +1,61 @@
+// Sass for the Pricing block.
+.pricing-table {
+    // overflow: hidden;
+    // border-radius: 48px;
+		border: 1px solid $blue;
+		border-radius: 24px;
+		display: flex;
+		margin-bottom: 48px;
+
+	table {
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 0 0 48px 48px;
+		margin-bottom: 0px;
+
+		tr {
+			td {
+				background: transparent;
+				border-top: 1px solid $blue;
+				border-right: 1px solid $blue;
+				font-size: 14px;
+				padding: 18px;
+
+				&:last-of-type {
+					border-right: none;
+				}
+			}
+
+			&:first-of-type {
+				td {
+					border-top: none;
+					color: $blue;
+					font-size: 16px;
+					font-weight: 800;
+				}
+			}
+		}
+
+        tr {
+            &:last-child {
+                td:first-child {
+                    border-bottom-left-radius: 48px;
+                }
+
+                td:last-child {
+                    border-bottom-right-radius: 48px;
+                }
+            }
+        }
+	}
+
+	// table tr:last-child td:first-child {
+	// 	border: 1px solid orange;
+	// 	border-bottom-left-radius: 48px;
+	// }
+		
+	// table tr:last-child td:last-child {
+	// 	border: 1px solid green;
+	// 	border-bottom-right-radius: 48px;
+	// }
+}

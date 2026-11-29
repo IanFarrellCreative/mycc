@@ -1,0 +1,30 @@
+<div class="block basic-hero-container has-white-background-color px-4 md:px-8 lg:px-16 {% if css_class %}{{ css_class|e('html_attr') }}{% endif %} min-h-[400px]">
+    <div class="container mx-auto py-10 lg:py-16">
+
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 lg:col-span-6 xl:col-span-6 flex items-center mb-12 lg:mb-0">
+                <div class="xl:max-w-[636px]">
+                    <h1 {{ title_attrs|raw }} class="font-extrabold">{{ heading }}</h1>
+                    <p>{{ copy }}</p>
+                    
+                    <div class="flex gap-2 mt-12">
+                        {% if primary_cta %}
+                            <x-button cta=primary_cta cta_style="primary" />
+                        {% endif %}
+                        {% if secondary_cta %}
+                            <x-button cta=secondary_cta cta_style="secondary" />
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-12 lg:col-span-6 xl:col-span-5 xl:col-start-8">
+                {% if Image(optional_image).src %}
+                <div class="aspect-4/3 overflow-hidden rounded-40">
+                    <img src="{{ Image(optional_image).src|resize(1800, 1200, 'center') }}" alt="{{ Image(optional_image).alt }}" class="w-full h-auto object-cover" />
+                </div>
+            {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>

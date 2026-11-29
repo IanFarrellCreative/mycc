@@ -1,0 +1,64 @@
+// Colours
+// Electric Blue
+$blue: 				#374DF3;
+// Mint Green
+$green: 			#92FCDD;
+// Coral
+$coral: 			#F1A185;
+// Navy
+$navy: 				#0F172A;
+
+$light: 			#f8f8f8;
+$white: 			#fff;
+$text: 				$navy;
+
+
+// General settings
+$border-radius: 4px;
+
+// Fonts
+$base-font-family: 		"Poppins", sans-serif;
+
+// Colour palettes
+$wp-color-palette: (
+  'white': (
+    'background-color':       	$light,
+    'background-color-alt':   	$light,
+    'headings-color':       	$text,
+    'text-color':             	$text,
+    'text-color-alt':         	$text,
+    'border-color':           	$navy,
+  ),
+  'green': (
+    'background-color':       	$green,
+    'background-color-alt':   	$green,
+    'headings-color':       	$text,
+    'text-color':             	$text,
+    'text-color-alt':         	$text,
+    'border-color':           	$navy,
+  ),
+  'coral': (
+    'background-color':       	$coral,
+    'background-color-alt':   	$coral,
+    'headings-color':       	$text,
+    'text-color':             	$text,
+    'text-color-alt':         	$text,
+    'border-color':           	$navy,
+  ),
+  'blue': (
+    'background-color':       	$blue,
+    'background-color-alt':   	$blue,
+    'headings-color':       	$white,
+    'text-color':             	$white,
+    'text-color-alt':         	$text,
+    'border-color':           	$navy,
+  ),
+  'navy': (
+    'background-color':       	$navy,
+    'background-color-alt':   	$navy,
+    'headings-color':       	$white,
+    'text-color':             	$white,
+    'text-color-alt':         	$white,
+    'border-color':           	$white,
+  )
+);

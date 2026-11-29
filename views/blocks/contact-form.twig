@@ -1,0 +1,35 @@
+<div class="block contact-form-container px-4 md:px-8 lg:px-16 {% if css_class %}{{ css_class|e('html_attr') }}{% endif %}">
+    <div class="container mx-auto py-10 lg:py-16">
+        
+        <div class="grid grid-cols-12 gap-6 mb-12 lg:mb-18">
+            <div class="col-span-12 lg:col-span-5 xl:col-span-4">
+                {% if use_as_hero_on_contact_page %}
+                    {% set heading_level_set = "h1" %}
+                {% else %}
+                    {% set heading_level_set = "h2" %}
+                {% endif %}
+                <x-basic-content heading_level=heading_level_set heading=heading copy=copy classes="font-extrabold" />
+
+                {% if optional_email or optional_phone %}
+                    <div class="mt-6 lg:mt-12">
+                        {% if optional_email %}
+                            <p class="mb-2"><a href="mailto:{{ optional_email }}" class="icon--style icon--email text-blue hover:underline">{{ optional_email }}</a></p>
+                        {% endif %}
+                        {% if optional_phone %}
+                            <p class="mb-2"><a href="tel:{{ optional_phone }}" class="icon--style icon--phone text-blue hover:underline">{{ optional_phone }}</a></p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="col-span-12 lg:col-span-7 xl:col-span-7 xl:col-start-6">
+                <div class="contact-form-wrapper rounded-40 bg-white p-6 lg:p-12">
+                    {{ fn('do_shortcode', '[ninja_form id=1]') }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

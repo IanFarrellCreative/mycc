@@ -1,0 +1,38 @@
+{% block navbar %}
+<nav class="navbar navbar-default">
+    <div class="container mx-auto">
+        <!-- collapse menu -->
+		<div class="navbar-header flex items-center justify-between">
+			<div class="d-flex flex-wrap align-items-center">
+				<!-- brand -->
+				<a href="/" class="d-block brand" aria-label="{{ __("Return to the %s homepage", THEMENAME)|format(site.name|e('html_attr')) }}" role="navigation" title="{{ __("Return to the %s homepage", THEMENAME)|format(site.name|e('html_attr')) }}" rel="home" itemscope itemtype="https://schema.org/brand">
+					<img src="/wp-content/themes/mycc-2026/images/mycc-logo.png" alt="Marlow Youth &amp; Community Center" class="logo" itemprop="logo">
+				</a>
+			</div>
+
+			<!-- collapsible nav -->
+			<div class="hidden xl:flex items-center">
+				{% include 'menu.twig' with { 'menu': menu_primary_navigation, 'class': 'nav navbar-nav primary d-flex flex-row' } %}
+			</div>
+
+			<div class="navbar-buttons">
+				<a href="/hire/" class="button button--primary">
+					Hire a space
+				</a>
+				
+				{# <button type="button" class="navbar-toggle collapsed ms-3 d-md-none" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-expanded="false" aria-controls="collapseExample">
+					<span class="visually-hidden-focusable">{{ __("Toggle Navigation", THEMENAME) }}</span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</button>
+				<div id="navbar-collapse" class="collapse navbar-collapse">
+					{% include 'menu.twig' with { 'menu': menu_primary_navigation, 'class': 'nav navbar-nav primary d-flex flex-column' } %}
+				</div> #}
+			</div>
+
+		</div>
+		
+    </div>
+</nav>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.twig" %}
+
+{% block main %}
+    {% block before_content %}{% endblock %}
+    {% block content %}
+        <section class="page">
+            <div class="page-body">
+                <div class="page-content">
+                    {{ page.content }}
+                </div>
+            </div>
+        </section>
+    {% endblock %}
+{% endblock %}

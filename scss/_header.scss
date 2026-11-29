@@ -1,0 +1,39 @@
+#header {
+	padding-bottom: 16px;
+	padding-top: 16px;
+	z-index: 1;
+
+	.brand {
+		display: block;
+		width: 101px;
+	}
+
+	ul li {
+		a {
+			color: $blue;
+
+			&:hover {
+				color: $coral;
+			}
+		}
+		&.current-menu-item {
+			a {
+				color: $coral;
+			}
+		}
+	}
+}
+
+body.admin-bar {
+	#header {
+		top: 32px;
+	}
+}
+
+body {
+	background: $light;
+}
+
+#main {
+	margin-top: 88px;
+}

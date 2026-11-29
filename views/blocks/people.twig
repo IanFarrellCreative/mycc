@@ -1,0 +1,21 @@
+<div class="block people-container px-4 md:px-8 lg:px-16 {% if css_class %}{{ css_class|e('html_attr') }}{% endif %}">
+    <div class="container mx-auto py-10 lg:py-16">
+
+        <div class="grid grid-cols-12 mb-12 lg:mb-18">
+            <div class="col-span-12 lg:col-span-7">
+                <x-basic-content heading_level="h2" heading=heading copy=copy classes="font-extrabold" />
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12">
+            {% for item in team %}
+                {% for member in item.team_members %}
+                    <div class="col-span-12 lg:col-span-3">
+                        <x-basic-content heading_level="h3" heading=member.name copy=member.short_bio classes="font-extrabold" />
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+    </div>
+</div>

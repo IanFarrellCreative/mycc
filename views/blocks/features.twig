@@ -1,0 +1,37 @@
+<div class="block features-container px-4 md:px-8 lg:px-16 {% if css_class %}{{ css_class|e('html_attr') }}{% endif %}">
+    <div class="container mx-auto py-10 lg:py-16">
+
+        <div class="grid grid-cols-12 mb-12 lg:pb-6">
+            <div class="col-span-12 lg:col-span-6">
+                <x-basic-content heading_level="h2" heading=heading copy=copy classes="font-extrabold" />
+
+                {% if primary_cta %}
+                <div class="flex gap-2 mt-12">
+                    <x-button cta=primary_cta cta_style="primary" />
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6">
+            {% for item in feature %}
+            <div class="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-3 pe-6 lg:pe-14">
+                <span class="flex h-[44px] w-[44px] rounded-full p-2 bg-green mb-6">
+                    {# <x-icons.sports-gymnastics /> #}
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <mask id="mask0_83_5706" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28">
+                    <rect width="28" height="28" fill="#D9D9D9"/>
+                    </mask>
+                    <g mask="url(#mask0_83_5706)">
+                    <path d="M14.2448 24.5245L13.8767 13.8538L8.97437 12.5413H1.99683C1.74891 12.5413 1.54115 12.4574 1.37353 12.2896C1.20573 12.1218 1.12183 11.914 1.12183 11.666C1.12183 11.4179 1.20573 11.2102 1.37353 11.0427C1.54115 10.8751 1.74891 10.7913 1.99683 10.7913H8.25658L16.1651 5.17791C16.3582 5.04783 16.5613 4.99844 16.7744 5.02974C16.9875 5.06124 17.1749 5.1643 17.3365 5.33891C17.4978 5.54269 17.5641 5.76426 17.5354 6.00362C17.5064 6.24317 17.3907 6.44277 17.1883 6.60241L12.7841 9.74804L16.5915 10.2529L24.7984 5.37304C24.96 5.27426 25.1384 5.24286 25.3337 5.27883C25.5287 5.3148 25.707 5.42806 25.8686 5.61862C26.0302 5.7944 26.0971 5.99565 26.0695 6.22237C26.0417 6.4489 25.9314 6.63323 25.7385 6.77537L16.782 13.652L16.1001 24.5355C16.0806 24.7718 15.9834 24.9707 15.8084 25.1323C15.6336 25.2939 15.4078 25.3747 15.1309 25.3747C14.8946 25.3747 14.6915 25.2926 14.5216 25.1285C14.3516 24.9644 14.2594 24.763 14.2448 24.5245ZM7.11237 9.15362C6.52009 9.15362 6.01298 8.94265 5.59103 8.5207C5.16928 8.09895 4.95841 7.59194 4.95841 6.99966C4.95841 6.40738 5.16928 5.90037 5.59103 5.47862C6.01298 5.05667 6.52009 4.8457 7.11237 4.8457C7.70465 4.8457 8.21166 5.05667 8.63341 5.47862C9.05516 5.90037 9.26604 6.40738 9.26604 6.99966C9.26604 7.59194 9.05516 8.09895 8.63341 8.5207C8.21166 8.94265 7.70465 9.15362 7.11237 9.15362Z" fill="#0F172A"/>
+                    </g>
+                    </svg>
+
+                </span>
+                <x-basic-content heading_level="h3" heading=item.title copy=item.text classes="font-extrabold normal-case" />
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<div class="block wide-image-container {% if css_class %}{{ css_class|e('html_attr') }}{% endif %}">
+    {% if Image(image).src %}
+        <img src="{{ Image(image).src }}" alt="{{ Image(image).alt }}" />
+    {% endif %}
+</div>

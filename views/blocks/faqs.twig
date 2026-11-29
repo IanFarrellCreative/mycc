@@ -1,0 +1,29 @@
+<div class="block faqs-container px-4 md:px-8 lg:px-16 {% if css_class %}{{ css_class|e('html_attr') }}{% endif %}">
+    <div class="container mx-auto py-10 lg:py-16">
+
+        <div class="grid grid-cols-12 gap-x-6">
+            <div class="col-span-12 lg:col-span-6 xl:col-span-4 mb-12 lg:mb-0">
+                <x-basic-content heading_level="h2" heading=heading copy=copy classes="font-extrabold" />
+            </div>
+            <div class="col-span-12 lg:col-span-6 xl:col-span-7 xl:col-start-6" itemscope="" itemprop="mainEntity" itemtype="https://schema.org/Question">
+                
+                {% for faq in Post(faqs) %}
+                    <div class="accordion mb-3 border border-solid border-blue rounded-3xl p-4">
+                        <h3 itemprop="name" class="accordion__question text-base mb-0">
+                            <button aria-expanded="true" aria-controls="ctrl-panel-{{ loop.index }}" id="panelLabel{{ loop.index }}" class="js-accordion uppercase w-full text-start items-center">
+                                {{ faq.title }}
+                            </button>
+                        </h3>
+                        <div class="accordion__answer js-accordion-target" id="ctrl-panel-{{ loop.index }}" aria-labelledby="panelLabel{{ loop.index }}" itemscope="" itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                            <span itemprop="text">
+                                {{ faq.content }}
+                            </span>
+                        </div>
+                    </div>
+                {% endfor %}
+                
+            </div>
+        </div>
+
+    </div>
+</div>

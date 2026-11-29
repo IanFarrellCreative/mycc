@@ -1,0 +1,58 @@
+// Sass for the Contact Form block.
+.contact-form-container {
+	background-image: url(../images/decoration-3.webp);
+	background-position: center bottom;
+	background-repeat: no-repeat;
+	background-size: 100% auto;
+
+	h1 {
+		color: var(--electric-blue);
+		font-size: 64px;
+		font-weight: 800;
+		line-height: 1;
+		margin-bottom: 24px;
+		text-transform: uppercase;
+	}
+
+	.nf-form-title {
+		display: none;
+	}
+
+	.nf-form-fields-required {
+		margin-bottom: 24px;
+	}
+
+	.nf-response-msg {
+		p {
+			font-size: 18px;
+
+			&:first-of-type {
+				color: $blue;
+				font-size: 24px;
+				font-weight: 800;
+				margin-bottom: 24px;
+				text-transform: uppercase;
+			}
+		}
+	}
+
+	.ninja-forms-field {
+		background: $light;
+		border: none;
+		border-radius: 100px;
+	}
+
+	textarea.ninja-forms-field {
+		border-radius: 20px;
+	}
+
+	input[type=submit]{
+		@extend .button;
+		@extend .button--primary;
+		cursor: pointer;
+	}
+
+	.nf-field-label .nf-label-span, .nf-field-label label {
+		font-weight: 400;
+	}
+}

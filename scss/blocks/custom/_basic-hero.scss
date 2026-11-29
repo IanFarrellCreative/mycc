@@ -1,0 +1,16 @@
+// Sass for the Basic Hero block.
+.basic-hero-container {
+	background-image: url(../images/decoration-1.svg);
+	background-position: right bottom;
+	background-repeat: no-repeat;
+	border-bottom: 1px solid $blue;
+
+	h1 {
+		color: var(--electric-blue);
+		font-size: 64px;
+		font-weight: 800;
+		line-height: 1;
+		margin-bottom: 24px;
+		text-transform: uppercase;
+	}
+}

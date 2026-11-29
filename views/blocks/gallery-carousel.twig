@@ -1,0 +1,29 @@
+<div class="block gallery-carousel-container has-white-background-color px-4 md:px-8 lg:px-16 overflow-hidden {% if css_class %}{{ css_class|e('html_attr') }}{% endif %}">
+    
+    <div class="container mx-auto py-10 lg:py-16">
+        <div class="grid grid-cols-12 mb-12 lg:mb-18">
+            <div class="col-span-12 lg:col-span-6">
+                <x-basic-content heading_level="h2" heading=heading copy=copy classes="font-extrabold" />
+
+                {% if primary_cta %}
+                <div class="flex gap-2 mt-12">
+                    <x-button cta=primary_cta cta_style="primary" />
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="js-gallery-carousel">
+            {% for tile in gallery %}
+                <div class="">
+                    {% if Image(tile.image).src %}
+                        <div class="aspect-4/3 overflow-hidden rounded-40">
+                            <img src="{{ Image(tile.image).src|resize(1800, 1000, 'center') }}" alt="{{ Image(tile.image).alt }}" class="w-full h-auto object-cover" />
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="js-carousel-arrows carousel-arrows flex gap-2 mt-12"></div>
+    </div>
+</div>

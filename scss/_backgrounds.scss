@@ -1,0 +1,66 @@
+@each $name, $color in $wp-color-palette {
+    .has-#{$name}-background-color,
+	.block.has-#{$name}-background-color,
+	header.has-#{$name}-background-color {
+        background-color: map-get($color, 'background-color') !important;
+    }
+    .has-parent-#{$name} {
+        color: map-get($color, 'text-color') !important;
+
+        h1, h2, h3, h4, h5, h6, p {
+            color: map-get($color, 'headings-color') !important;
+        }
+
+		a:not(.button) {
+			color: map-get($color, 'text-color') !important;
+		}
+
+		// .button--primary {
+		// 	color: map-get($color, 'text-color-alt');
+		// }
+    }
+
+	.has-#{$name}-background-color {
+		.bx-wrapper {
+			&:before,
+			&:after {
+				background: linear-gradient(90deg, rgba(map-get($color, 'background-color'),1) 0%, rgba(map-get($color, 'background-color'),0) 100%);
+			}
+		}
+		
+		.downloads--solid a {
+			background-color: rgba(map-get($color, 'background-color-alt'),1)!important;
+			color: map-get($color, 'text-color');
+
+			svg path {
+				fill: map-get($color, 'text-color')!important;
+			}
+		}
+		.downloads--solid a:hover {
+			background-color: rgba(map-get($color, 'text-color'),1)!important;
+			color: map-get($color, 'text-color-alt')!important;
+
+			svg path {
+				fill: map-get($color, 'text-color-alt')!important;
+			}
+		}
+	}
+
+    // .has-#{$name}-background-color+.has-#{$name}-background-color {
+    //     //border-top-color: map-get($color, 'headings-color');
+    //     border-top-color: transparent;
+    //     padding-top: 0px!important;
+
+    //     > .container {
+    //         padding-top: 0px!important;
+    //     }
+    // }
+
+    // .sibling-has-#{$name}-background-color+.has-#{$name}-background-color {
+    //     padding-top: 0px!important;
+
+    //     > .container {
+    //         padding-top: 0px!important;
+    //     }
+    // }
+}

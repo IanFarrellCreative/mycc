@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../../ifc-lucario/assets/scss/variables";
+@import "variables";
+
+body.login {
+  background: $light;
+  h1 {
+    a {
+      max-width: 142px !important;
+    }
+  }
+  p.message,
+  #login_error {
+    background: $primary;
+    background-color: none;
+    color: $white;
+    box-shadow: none;
+    border: $border-width solid $primary;
+    border-radius: $border-radius;
+  }
+  #loginform {
+    background: $white;
+    background-color: none;
+    color: $body-color;
+    border: $border-width solid $border-color;
+    border-radius: $border-radius;
+    box-shadow: none;
+    input:not([type="checkbox"]):not([type="submit"]) {
+      background: $white;
+      color: $body-color;
+      border-radius: $border-radius;
+      border: $border-width solid $border-color;
+    }
+    input[type="submit"] {
+      border-radius: $border-radius;
+      background: $primary;
+      color: $white;
+      font-weight: bold;
+      padding: 6px 32px;
+      border: none;
+    }
+  }
+  #nav,
+  #nav a,
+  #backtoblog,
+  #backtoblog a,
+  .privacy-policy-page-link,
+  .privacy-policy-link {
+    color: rgba($secondary, 100%);
+    &:hover {
+      color: rgba($secondary, 75%);
+    }
+  }
+  .privacy-policy-page-link {
+    display: none;
+  }
+}

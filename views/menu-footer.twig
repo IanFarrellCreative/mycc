@@ -1,0 +1,10 @@
+{% set dropdown = dropdown|default(true) %}
+<ul class="menu flex gap-5 {{ class }}" itemscope itemtype="https://schema.org/SiteNavigationElement">
+    {% for item in menu.get_items %}
+        <li class="{{ item.classes|join(' ') }}{% if item.current %} active{% endif %}">
+            <a href="{{ item.link }}" target="{{ item.is_external ? '_blank' : '_self' }}" class="text-white" title="{{ item.title|e('html_attr') }}">
+                {{ item.title }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
