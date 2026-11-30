@@ -15,20 +15,43 @@
 				{% include 'menu.twig' with { 'menu': menu_primary_navigation, 'class': 'nav navbar-nav primary d-flex flex-row' } %}
 			</div>
 
-			<div class="navbar-buttons">
+			<div class="navbar-buttons flex items-center">
 				<a href="/hire/" class="button button--primary">
 					Hire a space
 				</a>
 				
-				{# <button type="button" class="navbar-toggle collapsed ms-3 d-md-none" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-expanded="false" aria-controls="collapseExample">
-					<span class="visually-hidden-focusable">{{ __("Toggle Navigation", THEMENAME) }}</span>
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
-					<span class="icon-bar"></span>
+				<button
+					type="button"
+					class="js-navbar-toggle collapsed ms-3 flex flex-col gap-y-1 ms-8"
+					aria-expanded="false"
+					aria-controls="navbar-collapse"
+				>
+					<span class="sr-only">{{ __("Toggle Navigation", THEMENAME) }}</span>
+					<span class="bg-blue h-[3px] rounded w-[18px]"></span>
+					<span class="bg-blue h-[3px] rounded w-[18px]"></span>
+					<span class="bg-blue h-[3px] rounded w-[18px]"></span>
 				</button>
-				<div id="navbar-collapse" class="collapse navbar-collapse">
-					{% include 'menu.twig' with { 'menu': menu_primary_navigation, 'class': 'nav navbar-nav primary d-flex flex-column' } %}
-				</div> #}
+
+				<div
+					id="navbar-collapse"
+					class="collapse---- navbar-collapse hidden"
+					aria-hidden="true"
+					inert
+				>
+					<button
+						type="button"
+						class="js-navbar-close"
+						aria-label="{{ __('Close Navigation', THEMENAME) }}"
+					>
+						<span aria-hidden="true">&times;</span>
+					</button>
+					<div class="mobile-menu-wrapper p-4 md:p-8 lg:p-16">
+						{% include 'menu.twig' with {
+							'menu': menu_primary_navigation,
+							'class': 'nav navbar-nav primary d-flex flex-column'
+						} %}
+					</div>
+				</div>
 			</div>
 
 		</div>
