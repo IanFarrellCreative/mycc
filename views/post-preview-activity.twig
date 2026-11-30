@@ -1,0 +1,30 @@
+<article class="post-preview bg-white rounded-40 overflow-hidden">
+    {% if post.thumbnail %}
+    <a href="{{ post.activity_url }}" rel="bookmark" class="post-thumbnail" target="_blank">
+        <img src="{{ Image(post.thumbnail.src|resize(832, 556, 'center')) }}" alt="{{ post.title }}" />
+    </a>
+    {% endif %}
+    <div class="p-4 md:p-8">
+        {% if Image(post.activity_logo).src %}
+            <img src="{{ Image(post.activity_logo).src|resize(auto, 64, 'center') }}" alt="{{ post.title }} logo" class="mb-6 max-h-[32px]" />
+        {% endif %}
+        <header>
+            <h3 class="text-base mb-3">
+                <a href="{{ post.activity_url|e('html_attr') }}" rel="bookmark" target="_blank">{{ post.title }}</a>
+            </h3>
+        </header>
+        <div class="post-body">
+            <div class="post-excerpt">
+                <p class="mb-0">{{post.excerpt }}</p>
+                
+                <p class="mt-6">
+                    <strong>Who:</strong> {{ post.who_is_it_for }}<br>
+                    <strong>When:</strong> {{ post.when_is_it }}<br>
+                    <strong>Open/Closed:</strong> {{ post.open_or_closed }}
+                </p>
+                
+                <p class="mt-6"><a href="{{ post.activity_url|e('html_attr') }}" rel="bookmark" class="text-base font-extrabold text-blue uppercase button--read-more button--external" target="_blank">Visit their website</a></p>
+            </div>
+        </div>
+    </div>
+</article>

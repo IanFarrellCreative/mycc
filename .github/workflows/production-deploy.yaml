@@ -1,0 +1,97 @@
+name: Production Deploy
+
+on: workflow_dispatch
+
+concurrency:
+  group: ${{ github.workflow }}
+
+env:
+  BUILD_TARGET: mycc-2026
+  TARGET_ENV: production
+  MAIN_BRANCH: main
+
+jobs:
+  create-deployment-artifacts:
+    name: Create deployment artifacts
+    runs-on: ubuntu-latest
+    outputs:
+      deployment-matrix: ${{ steps.export-deployment-matrix.outputs.deployment-matrix }}
+
+    steps:
+      - name: Setup environment
+        uses: ifc/ci-actions/setup-wp-env@main
+
+      - name: Import Lucario
+        uses: ifc/ci-actions/import-lucario@main
+        with:
+            ssh-key: ${{ secrets.ORIGAMI_KEY }}
+
+      - name: Checkout code
+        uses: ifc/ci-actions/checkout-repo@main
+        with:
+          path: ${{ env.BUILD_TARGET }}
+          branch: ${{ env.MAIN_BRANCH }}
+
+      - name: Compile CSS and Javascript
+        run: |
+          cd $GITHUB_WORKSPACE/$BUILD_TARGET
+          npm ci
+          grunt svgmin sass postcss cssmin concat uglify
+
+      - name: Create deployment artifact
+        uses: ifc/ci-actions/create-artifact@main
+        with:
+          ref_name: ${{ github.ref_name }}
+          sha: ${{ github.sha }}
+
+      - name: Export deployment matrix
+        id: export-deployment-matrix
+        run: |
+          JSON="$(cat $BUILD_TARGET/.deployment/$TARGET_ENV.json)"
+          JSON="${JSON//'%'/'%25'}"
+          JSON="${JSON//$'\n'/''}"
+          JSON="${JSON//$'\r'/''}"
+          echo "deployment-matrix=$(echo $JSON)" >> $GITHUB_OUTPUT
+
+  prepare-release-on-servers:
+    name: "${{ matrix.server.name }}: Prepare release"
+    runs-on: ubuntu-latest
+    needs: create-deployment-artifacts
+    strategy:
+      matrix:
+        server: ${{ fromJson(needs.create-deployment-artifacts.outputs.deployment-matrix) }}
+
+    steps:
+      - name: Upload and unpack release
+        uses: ifc/ci-actions/upload-release@main
+        with:
+          host: ${{ matrix.server.ip }}
+          username: ${{ matrix.server.user }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          passphrase: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
+          port: ${{ matrix.server.port }}
+          ref_name: ${{ github.ref_name }}
+          sha: ${{ github.sha }}
+          build_dir: ${{ matrix.server.buildPath }}
+          app_dir: ${{ matrix.server.appPath }}
+
+      - name: Deploy to Kinsta
+        uses: ifc/ci-actions/deploy-kinsta@main
+        with:
+          host: ${{ matrix.server.ip }}
+          username: ${{ matrix.server.user }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          passphrase: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
+          port: ${{ matrix.server.port }}
+          build_dir: ${{ matrix.server.buildPath }}
+          app_dir: ${{ matrix.server.appPath }}
+
+      - name: Prune old builds
+        uses: ifc/ci-actions/prune-builds@main
+        with:
+          host: ${{ matrix.server.ip }}
+          port: ${{ matrix.server.port }}
+          user: ${{ matrix.server.user }}
+          ssh_key: ${{ secrets.DEPLOY_SSH_KEY }}
+          ssh_passphrase: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
+          build_path: ${{ matrix.server.buildPath }}

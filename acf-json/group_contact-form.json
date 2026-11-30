@@ -104,6 +104,27 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_6b0debecf07eb",
+            "label": "Deep link ID",
+            "name": "deep_link_id",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Add a word or hyphenated words here and you can link to them from elsewhere with a #your-deep-link style link",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -127,5 +148,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1795980556
+    "modified": 1796074486
 }

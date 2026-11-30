@@ -1,0 +1,23 @@
+<article class="post-preview bg-white rounded-40 overflow-hidden">
+    {% if post.thumbnail %}
+    <a href="{{ post.link }}" rel="bookmark" class="post-thumbnail">
+        <img src="{{ Image(post.thumbnail.src|resize(832, 556, 'center')) }}" alt="{{ post.title }}" />
+    </a>
+    {% endif %}
+    <div class="p-4 md:p-8">
+        <header>
+            <h3 class="text-base mb-3">
+                <a href="{{ post.link|e('html_attr') }}" rel="bookmark">{{ post.title }}</a>
+            </h3>
+        </header>
+        <div class="post-body">
+            <div class="post-excerpt">
+                <p class="mb-0">{{ post.get_preview(25, true, "") }}</p>
+                {% if post.event_date %}
+                <p class="mt-6 bg-green rounded-2xl px-3 py-2 inline-block"><strong>Date:</strong> {{ post.get_field('event_date')|date("jS F Y")|escape('wp_kses_post') }}</p>
+                {% endif %}
+                <p class="mt-6"><a href="{{ post.link|e('html_attr') }}" rel="bookmark" class="text-base font-extrabold text-blue uppercase button--read-more">Find out more</a></p>
+            </div>
+        </div>
+    </div>
+</article>

@@ -21,10 +21,12 @@ return [
 
     'menus' => [
         'primary_navigation' => 'Primary Navigation',
+        'footer_navigation' => 'Footer Navigation',
         'legal_navigation' => 'Legal Navigation',
     ],
 
     'acf-options' => [
+        'website_options' => 'Website Options',
     ],
 
     'colour-palette' => [

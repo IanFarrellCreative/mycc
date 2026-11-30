@@ -43,6 +43,35 @@
             "prefix_name": 0
         },
         {
+            "key": "field_6b0de96d51931",
+            "label": "Number of columns",
+            "name": "number_of_columns",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "4": "4",
+                "3": "3"
+            },
+            "default_value": false,
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
             "key": "field_6b08af1aed51e",
             "label": "Feature",
             "name": "feature",
@@ -134,6 +163,24 @@
                     "prepend": "",
                     "append": "",
                     "parent_repeater": "field_6b08af1aed51e"
+                },
+                {
+                    "key": "field_6b0dea871713b",
+                    "label": "Optional deep link",
+                    "name": "optional_deep_link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Add #something to the link, and make the something word match the ID added to one of the Image and Text blocks below",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_6b08af1aed51e"
                 }
             ]
         }
@@ -159,5 +206,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1795731279
+    "modified": 1796074204
 }

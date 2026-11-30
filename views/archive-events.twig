@@ -1,0 +1,82 @@
+{% extends "page.twig" %}
+
+{% block content %}
+    
+    {% block before_archive %}
+    <div class="block basic-hero-container has-white-background-color px-4 md:px-8 lg:px-16 {% if css_class %}{{ css_class|e('html_attr') }}{% endif %} min-h-[400px]">
+        <div class="container mx-auto py-10 lg:py-16">
+
+            <div class="grid grid-cols-12 gap-6">
+                <div class="col-span-12 lg:col-span-6 xl:col-span-6 flex items-center mb-12 lg:mb-0">
+                    <div class="xl:max-w-[636px]">
+                        <h1 class="font-extrabold">{{ options.events_heading }}</h1>
+                        <p>{{ options.events_intro }}</p>
+                    </div>
+                </div>
+                <div class="col-span-12 lg:col-span-6 xl:col-span-5 xl:col-start-8">
+                    
+                </div>
+            </div>
+
+        </div>
+    </div>
+    {% endblock %}
+
+    <section class="page">
+        <div class="page-body">
+            <div class="page-content">
+                {% block archive %}
+                    <div class="block image-text-container has-white-background-color px-4 md:px-8 lg:px-16 {% if css_class %}{{ css_class|e('html_attr') }}{% endif %}">
+                        <div class="container mx-auto py-10 lg:py-16">
+
+                            <h2>{{ options.events_sub_heading }}</h2>
+
+                            {% if posts|length %}
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                                    {% for post in posts %}
+                                    <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                                        {% include 'post-preview-event.twig' %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                
+                                    <div class="col-span-12">
+                                        {% include 'no-posts.twig' %}
+                                    </div>
+                                
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                {% endblock %}
+
+                {% block pagination %}
+                    {% if posts|length %}
+
+                        {% include 'pagination.twig' %}
+                        
+                    {% endif %}
+                {% endblock %}
+            </div>
+        </div>
+    </section>
+
+    <div class="block decoration-container">
+        <img src="/wp-content/themes/mycc-2026/images/decoration-2.webp" alt="" class="w-full" />        
+    </div>
+
+    <div class="block quote-container has-coral-background-color px-4 md:px-8 lg:px-16">
+        <div class="container mx-auto py-10 lg:py-16 xl:py-28 flex justify-center">
+
+            <blockquote class="text-center max-w-[600px] has-parent-coral">
+                <div class="text-2xl lg:text-40 mb-6 font-extrabold uppercase leading-tight">{{ options.activities_footer_quote }}</div>
+                <p>{{ options.activities_footer_byline }}</p>
+            </blockquote>
+
+        </div>
+    </div>
+
+
+{% endblock %}

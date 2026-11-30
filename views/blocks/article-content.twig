@@ -2,8 +2,18 @@
     <div class="container mx-auto py-10 lg:py-16">
         
         <div class="grid grid-cols-12 mb-12 lg:mb-18">
-            <div class="col-span-12 lg:col-span-7 article-content">
+            <div class="col-span-12 lg:col-span-7 article-content mb-12">
                 {{ article_content }}
+            </div>
+            <div class="col-span-12 lg:col-span-4 lg:col-start-9 xl:col-span-3 xl:col-start-10">
+                <div class="bg-white rounded-40 p-4 md:p-8 flex flex-col items-start">
+                    <p class="text-blue font-extrabold mb-3">Event details</p>
+                    <p class=""><strong class="font-semibold">Date:</strong> {{ post.get_field('event_date')|date("jS F Y")|escape('wp_kses_post') }}</p>
+                    {{ post.additional_sidebar_copy|wpautop|raw }}
+                    {% if post.sign_up_link %}
+                        <a href="{{ post.sign_up_link }}" class="button button--secondary button--external mt-6" target="_blank">SIGN UP</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
 

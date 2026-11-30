@@ -37,3 +37,25 @@ body {
 #main {
 	margin-top: 88px;
 }
+
+.single-events #header ul li.menu-item-280 {
+	a {
+		color: $coral;
+	}
+}
+
+.post-type-archive-activities {
+	#header ul li.menu-item-279 {
+		a {
+			color: $coral;
+		}
+	}
+}
+
+.post-type-archive-events {
+	#header ul li.menu-item-280 {
+		a {
+			color: $coral;
+		}
+	}
+}

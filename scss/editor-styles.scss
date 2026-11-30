@@ -6,6 +6,10 @@
 @import "variables";
 @import "../css/styles.css";
 
+.editor-visual-editor__post-title-wrapper {
+  margin-top: 0px!important;
+}
+
 /* Main column width */
 .block-editor-iframe__html .wp-block {
   //max-width: 920px;
@@ -70,9 +74,13 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .block-editor-iframe__html h1.wp-block.wp-block-post-title {
-  font-size: 50px;
+  font-size: 30px;
   font-family: -apple-system, "system-ui", "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   margin-bottom: 1rem;
+  background: #666;
+  color: #fff;
+  padding: 1rem 2rem;
+  font-weight: 600;
   // padding-left: 1rem;
   // padding-right: 1rem;
 

@@ -13,9 +13,14 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-12 gap-6">
+        {% if number_of_columns == 3 %}
+            <div class="grid grid-cols-1 gap-x-6 gap-y-16 sm:grid-cols-2 md:grid-cols-3">
+        {% else %}
+            <div class="grid grid-cols-1 gap-x-6 gap-y-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {% endif %}
+        
             {% for item in feature %}
-            <div class="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-3 pe-6 lg:pe-14">
+            <div class="pe-6 lg:pe-14">
                 <span class="flex h-[44px] w-[44px] rounded-full p-2 bg-green mb-6">
                     {# <x-icons.sports-gymnastics /> #}
                     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -29,6 +34,10 @@
 
                 </span>
                 <x-basic-content heading_level="h3" heading=item.title copy=item.text classes="font-extrabold normal-case" />
+                
+                {% if item.optional_deep_link.url %}
+                    <p><a href="{{ item.optional_deep_link.url }}" class="text-base font-extrabold text-blue uppercase button--read-more-down mt-6 js-skip-nav">{{ item.optional_deep_link.title }}</a></p>
+                {% endif %}
             </div>
             {% endfor %}
         </div>

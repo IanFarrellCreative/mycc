@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Staging",
+    "user": "mycc-2026",
+    "ip": "127.0.0.1",
+    "port": "22",
+    "beforeHooks": "",
+    "afterHooks": "",
+    "buildPath": "/home/user/private",
+    "appPath": "/home/user/public_html/wp-content/themes"
+  }
+]

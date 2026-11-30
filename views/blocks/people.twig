@@ -7,11 +7,14 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-12">
+        <div class="grid grid-cols-12 gap-6">
             {% for item in team %}
                 {% for member in item.team_members %}
-                    <div class="col-span-12 lg:col-span-3">
-                        <x-basic-content heading_level="h3" heading=member.name copy=member.short_bio classes="font-extrabold" />
+                    <div class="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-3 mb-12">
+                        {% if Image(member.image).src %}
+                            <img src="{{ Image(member.image).src|resize(612, 612, 'center') }}" alt="{{ Image(member.image).alt }}" class="w-full h-auto object-cover rounded-40 mb-6" />
+                        {% endif %}
+                        <x-basic-content heading_level="h3" heading=member.name copy=member.short_bio classes="font-extrabold text-base normal-case mb-3" />
                     </div>
                 {% endfor %}
             {% endfor %}

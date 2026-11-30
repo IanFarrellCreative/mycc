@@ -1,0 +1,58 @@
+name: Staging Update
+
+on: workflow_dispatch
+
+concurrency:
+  group: ${{ github.workflow }}
+
+env:
+  BUILD_TARGET: $folder
+  TARGET_ENV: staging
+
+jobs:
+  build-deployment-matrix:
+    name: Build deployment matrix
+    runs-on: ubuntu-latest
+    outputs:
+      deployment-matrix: ${{ steps.export-deployment-matrix.outputs.deployment-matrix }}
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          path: ${{ env.BUILD_TARGET }}
+
+      - name: Export deployment matrix
+        id: export-deployment-matrix
+        run: |
+          JSON="$(cat $BUILD_TARGET/.deployment/$TARGET_ENV.json)"
+          JSON="${JSON//'%'/'%25'}"
+          JSON="${JSON//$'\n'/''}"
+          JSON="${JSON//$'\r'/''}"
+          echo "deployment-matrix=$(echo $JSON)" >> $GITHUB_OUTPUT
+
+  update-from-deployment-matrix:
+    name: "${{ matrix.server.name }}: Update plugins"
+    runs-on: ubuntu-latest
+    needs: build-deployment-matrix
+    strategy:
+      matrix:
+        server: ${{ fromJson(needs.build-deployment-matrix.outputs.deployment-matrix) }}
+
+    steps:
+      - name: Run update
+        uses: appleboy/ssh-action@master
+        env:
+          APP_DIR: ${{ matrix.server.appPath }}
+        with:
+          host: ${{ matrix.server.ip }}
+          username: ${{ matrix.server.user }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          passphrase: ${{ secrets.DEPLOY_SSH_PASSPHRASE }}
+          port: ${{ matrix.server.port }}
+          envs: APP_DIR
+          script_stop: true
+          script: |
+            cd "$APP_DIR/../.."
+            wp plugin update --all
